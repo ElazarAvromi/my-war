@@ -238,6 +238,35 @@ body::before {
 .logo:hover { opacity: 1; transform: rotate(-2deg) scale(1.04); }
 .logo img { width: 100%; filter: drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
 
+/* Support (Ko-fi) — hand-drawn pill, fixed bottom right */
+.support {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 16px 3px 13px;
+  color: var(--orange);
+  text-decoration: none;
+  border: 1.5px solid var(--orange);
+  border-radius: 46% 54% 50% 48% / 60% 50% 50% 40%;
+  background: rgba(10,10,10,.55);
+  transition: color .3s, background-color .3s, transform .5s var(--ease);
+}
+.support .hand { font-size: 1.6rem; line-height: 1.1; color: inherit; }
+.support__heart { width: 17px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transition: fill .3s; }
+.support:hover, .support:focus-visible { color: var(--bg); background: var(--orange); }
+.support:hover .support__heart { fill: currentColor; animation: heartbeat .9s ease-in-out infinite; }
+.support:focus-visible { outline: 1px dashed var(--orange); outline-offset: 5px; }
+@keyframes heartbeat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.25); } 40% { transform: scale(.95); } }
+
+.support--fixed {
+  position: fixed;
+  z-index: 81;
+  right: clamp(16px, 2.6vw, 38px);
+  bottom: clamp(14px, 2.4vw, 30px);
+  box-shadow: 0 4px 18px rgba(0,0,0,.45);
+}
+.support--fixed:hover { transform: rotate(-2deg); }
+
 .progress {
   position: fixed;
   left: 0; top: 0; bottom: 0;
@@ -1381,6 +1410,8 @@ html.intro-pending .hero__title img { --sweep: -8%; }
   .form { grid-template-columns: 1fr; }
   .follow__grid { grid-template-columns: 1fr; }
   .social--small { margin-left: 0; width: 100%; }
+  .support .hand { font-size: 1.35rem; }
+  .support { padding: 2px 12px 2px 10px; gap: 6px; }
 }
 
 @media (hover: none) {
