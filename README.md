@@ -22,7 +22,7 @@ Each player shows a poster still and only loads the video when someone presses p
 
 **Trailer (The Hook):** public Vimeo video.
 
-**Episodes 1–3:** password-protected Vimeo videos. The Vimeo player shows its own password screen inside the frame, so the password is managed in Vimeo (video → Privacy → Password), not on this site. The play buttons are labelled "Private screening · password required". To add Episode 4 later, copy an episode section and set its `vimeo:` ID.
+**Episodes 1–4:** password-protected Vimeo videos. The Vimeo player shows its own password screen inside the frame, so the password is managed in Vimeo (video → Privacy → Password), not on this site. The play buttons are labelled "Private screening · password required". To add Episode 5 later, copy an episode section and set its `vimeo:` ID.
 
 ### 2. Contact + subscribe forms
 Both forms are delivered by [Web3Forms](https://web3forms.com) (free plan, 250 submissions/month) to the inbox set in the Web3Forms dashboard (currently **infoavromi@gmail.com**; change it at app.web3forms.com → My First Form → Settings → Recipient Emails). The form access key is in `CONFIG.WEB3FORMS_KEY` at the top of `js/main.js`. The key is public by design: it can only send mail to that inbox.
